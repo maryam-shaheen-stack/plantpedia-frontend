@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About – PlantPedia</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .about-hero {
+      background: linear-gradient(135deg, var(--green-900), var(--green-700));
+      color: white; padding: 5rem 0; text-align: center;
+    }
+    .about-hero h1 { color: white; margin-bottom: 1rem; }
+    .about-hero p { color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto; font-size: 1.1rem; }
+
+    .about-section { padding: 5rem 0; }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .about-img { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
+    .about-img img { width: 100%; height: 400px; object-fit: cover; display: block; }
+
+    .mission-section { background: var(--green-50); padding: 5rem 0; }
+    .mission-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+    .mission-card {
+      background: white; border-radius: var(--radius-md); padding: 2rem;
+      box-shadow: var(--shadow-sm); text-align: center;
+      transition: transform 0.25s;
+    }
+    .mission-card:hover { transform: translateY(-5px); }
+    .mission-card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .mission-card h3 { color: var(--green-700); margin-bottom: 0.75rem; }
+
+    .importance-section { padding: 5rem 0; }
+    .importance-list { display: grid; gap: 1rem; }
+    .importance-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      background: white; padding: 1.5rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+    }
+    .importance-item .num {
+      background: var(--green-600); color: white; width: 36px; height: 36px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="../index.html" class="nav-logo">🌿 PlantPedia</a>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index.html" class="nav-link">Home</a></li>
+    <li><a href="plants.html" class="nav-link">Plants</a></li>
+    <li><a href="about.html" class="nav-link active">About</a></li>
+    <li><a href="submit.html" class="nav-link">Submit Plant</a></li>
+    <li id="nav-admin" style="display:none"><a href="admin.html" class="nav-link">Admin</a></li>
+  </ul>
+  <div class="nav-auth" id="nav-auth"></div>
+</nav>
+
+<div class="about-hero">
+  <div class="container">
+    <div class="section-label" style="color:#81c784">Our Story</div>
+    <h1>About PlantPedia</h1>
+    <p>A community-driven platform bringing together plant lovers, gardeners, herbalists, and nature enthusiasts from around the world.</p>
+  </div>
+</div>
+
+<!-- About Section -->
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">Connecting People with Plant Knowledge</h2>
+        <p class="section-subtitle">PlantPedia was created to make plant knowledge freely accessible to everyone. From common houseplants to rare medicinal herbs, we document them all.</p>
+        <p style="color: var(--text-mid); margin-bottom: 1.5rem;">Our platform empowers community members to contribute their plant knowledge while ensuring accuracy through an admin review process. Every plant entry is carefully checked before being published.</p>
+        <a href="plants.html" class="btn-primary">Explore Plants 🌿</a>
+      </div>
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=700&q=80" alt="Plants">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mission Section -->
+<section class="mission-section">
+  <div class="container">
+    <div class="section-header" style="text-align:center; margin-bottom:3rem;">
+      <div class="section-label">Our Goals</div>
+      <h2 class="section-title">Our Mission</h2>
+    </div>
+    <div class="mission-grid">
+      <div class="mission-card">
+        <div class="icon">📚</div>
+        <h3>Education</h3>
+        <p>Provide comprehensive, accurate plant information to students, gardeners, and curious minds worldwide.</p>
+      </div>
+      <div class="mission-card">
+        <div class="icon">🌍</div>
+        <h3>Accessibility</h3>
+        <p>Make plant knowledge free and accessible to everyone, regardless of background or expertise level.</p>
+      </div>
+      <div class="mission-card">
+        <div class="icon">🤝</div>
+        <h3>Community</h3>
+        <p>Build a thriving community of plant enthusiasts who share knowledge and passion for the natural world.</p>
+      </div>
+      <div class="mission-card">
+        <div class="icon">🌱</div>
+        <h3>Conservation</h3>
+        <p>Raise awareness about plant biodiversity and the importance of preserving plant species for future generations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Importance Section -->
+<section class="importance-section">
+  <div class="container">
+    <div style="max-width:800px; margin: 0 auto;">
+      <div class="section-label">Why It Matters</div>
+      <h2 class="section-title">Importance of Plants in Daily Life</h2>
+      <div class="importance-list">
+        <div class="importance-item">
+          <div class="num">1</div>
+          <div>
+            <h4>Oxygen Production</h4>
+            <p>Plants produce the oxygen we breathe through photosynthesis — they are the foundation of life on Earth.</p>
+          </div>
+        </div>
+        <div class="importance-item">
+          <div class="num">2</div>
+          <div>
+            <h4>Medicinal Value</h4>
+            <p>Over 25% of modern medicines are derived from plants. Traditional herbal medicine has been practiced for thousands of years.</p>
+          </div>
+        </div>
+        <div class="importance-item">
+          <div class="num">3</div>
+          <div>
+            <h4>Food & Nutrition</h4>
+            <p>Plants are the primary source of food for humans, providing fruits, vegetables, grains, legumes, and herbs.</p>
+          </div>
+        </div>
+        <div class="importance-item">
+          <div class="num">4</div>
+          <div>
+            <h4>Mental Health</h4>
+            <p>Studies show that being around plants reduces stress, improves mood, and boosts productivity and focus.</p>
+          </div>
+        </div>
+        <div class="importance-item">
+          <div class="num">5</div>
+          <div>
+            <h4>Environmental Balance</h4>
+            <p>Plants regulate climate, prevent soil erosion, filter water, and support entire ecosystems and food chains.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="nav-logo">🌿 PlantPedia</div><p>Community-powered plant encyclopedia.</p></div>
+    <div class="footer-col"><h4>Navigate</h4><a href="../index.html">Home</a><a href="plants.html">Plants</a><a href="about.html">About</a></div>
+    <div class="footer-col"><h4>Community</h4><a href="submit.html">Submit a Plant</a><a href="register.html">Sign Up</a><a href="login.html">Login</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 PlantPedia. Built with 🌿 for plant lovers everywhere.</p></div>
+</footer>
+
+<script src="../js/api.js"></script>
+<script>
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('nav-links').classList.toggle('open');
+  });
+</script>
+</body>
+</html>

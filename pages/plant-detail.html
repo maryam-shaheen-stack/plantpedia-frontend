@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Detail – PlantPedia</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .detail-hero {
+      background: linear-gradient(135deg, var(--green-900), var(--green-700));
+      padding: 2rem 0;
+    }
+    .breadcrumb { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 0; }
+    .breadcrumb a { color: rgba(255,255,255,0.6); } .breadcrumb a:hover { color: white; }
+
+    .detail-layout {
+      max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem;
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem; align-items: start;
+    }
+    .plant-image-box {
+      position: sticky; top: 90px;
+      border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .plant-image-box img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .plant-meta-pills { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+    .meta-pill {
+      background: var(--green-50); color: var(--green-700);
+      padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 500;
+      border: 1px solid rgba(76,175,80,0.2);
+    }
+
+    .plant-detail-content h1 { margin-bottom: 0.5rem; }
+    .plant-submitted { font-size: 0.85rem; color: var(--text-light); margin-bottom: 1.5rem; }
+
+    .info-section {
+      background: white; border-radius: var(--radius-md);
+      padding: 1.5rem; margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm); border-left: 4px solid var(--green-500);
+    }
+    .info-section h3 { color: var(--green-700); margin-bottom: 0.75rem; font-size: 1rem; }
+    .info-section p { color: var(--text-mid); font-size: 0.95rem; line-height: 1.8; }
+
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+    .info-card {
+      background: white; border-radius: var(--radius-md); padding: 1.2rem;
+      box-shadow: var(--shadow-sm); text-align: center;
+    }
+    .info-card .icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .info-card h4 { font-size: 0.8rem; color: var(--text-light); margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .info-card p  { font-size: 0.9rem; color: var(--text-dark); font-weight: 500; }
+
+    @media (max-width: 768px) {
+      .detail-layout { grid-template-columns: 1fr; }
+      .plant-image-box { position: static; }
+      .info-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="../index.html" class="nav-logo">🌿 PlantPedia</a>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index.html" class="nav-link">Home</a></li>
+    <li><a href="plants.html" class="nav-link active">Plants</a></li>
+    <li><a href="about.html" class="nav-link">About</a></li>
+    <li><a href="submit.html" class="nav-link">Submit Plant</a></li>
+    <li id="nav-admin" style="display:none"><a href="admin.html" class="nav-link">Admin</a></li>
+  </ul>
+  <div class="nav-auth" id="nav-auth"></div>
+</nav>
+
+<div class="detail-hero">
+  <div class="container">
+    <p class="breadcrumb"><a href="../index.html">Home</a> › <a href="plants.html">Plants</a> › <span id="breadcrumb-name">Loading...</span></p>
+  </div>
+</div>
+
+<div id="detail-content">
+  <div class="loading-center" style="padding: 5rem;"><div class="spinner"></div></div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="nav-logo">🌿 PlantPedia</div></div>
+    <div class="footer-col"><h4>Navigate</h4><a href="../index.html">Home</a><a href="plants.html">All Plants</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 PlantPedia</p></div>
+</footer>
+
+<script src="../js/api.js"></script>
+<script>
+  async function loadPlant() {
+    const id = new URLSearchParams(window.location.search).get('id');
+    if (!id) { window.location.href = 'plants.html'; return; }
+
+    try {
+      const data = await getPlantById(id);
+      const p = data.plant;
+
+      document.title = `${p.name} – PlantPedia`;
+      document.getElementById('breadcrumb-name').textContent = p.name;
+
+      const img = p.imageUrl || 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80';
+
+      document.getElementById('detail-content').innerHTML = `
+        <div class="detail-layout">
+          <div>
+            <div class="plant-image-box">
+              <img src="${img}" alt="${p.name}">
+            </div>
+            <div class="plant-meta-pills">
+              <span class="meta-pill">🏷️ ${p.category}</span>
+              <span class="meta-pill">☀️ ${p.sunlightRequirement}</span>
+            </div>
+          </div>
+          <div class="plant-detail-content">
+            <h1>${p.name}</h1>
+            <p class="plant-submitted">Added by <strong>${p.submittedBy?.username || 'Community'}</strong></p>
+
+            <div class="info-grid">
+              <div class="info-card">
+                <div class="icon">☀️</div>
+                <h4>Sunlight</h4>
+                <p>${p.sunlightRequirement}</p>
+              </div>
+              <div class="info-card">
+                <div class="icon">🪴</div>
+                <h4>Category</h4>
+                <p>${p.category}</p>
+              </div>
+            </div>
+
+            <div class="info-section">
+              <h3>📖 Description</h3>
+              <p>${p.description}</p>
+            </div>
+            <div class="info-section">
+              <h3>✨ Benefits & Uses</h3>
+              <p>${p.benefits}</p>
+            </div>
+            <div class="info-section">
+              <h3>💧 Watering Guide</h3>
+              <p>${p.wateringGuide}</p>
+            </div>
+            <div class="info-section">
+              <h3>🌱 Growth Method</h3>
+              <p>${p.growthMethod}</p>
+            </div>
+
+            <div style="margin-top: 2rem;">
+              <a href="plants.html" class="btn-secondary">← Back to Plants</a>
+            </div>
+          </div>
+        </div>
+      `;
+    } catch (e) {
+      document.getElementById('detail-content').innerHTML = `<div class="empty-state"><div class="emoji">🌿</div><p>Plant not found or could not be loaded.</p><br><a href="plants.html" class="btn-primary">← Back to Plants</a></div>`;
+    }
+  }
+
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('nav-links').classList.toggle('open');
+  });
+
+  loadPlant();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Plants – PlantPedia</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, var(--green-900), var(--green-700));
+      color: white; padding: 4rem 0 3rem; text-align: center;
+    }
+    .page-header h1 { color: white; margin-bottom: 0.5rem; }
+    .page-header p { color: rgba(255,255,255,0.75); }
+
+    .filters-bar {
+      background: white; padding: 1.5rem; border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm); margin-bottom: 2rem;
+      display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+    }
+    .search-input-wrap { flex: 1; min-width: 220px; position: relative; }
+    .search-input-wrap input {
+      width: 100%; padding: 10px 14px 10px 40px;
+      border: 1.5px solid #e2e8f0; border-radius: 30px;
+      font-family: var(--font-sans); font-size: 0.95rem; outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input-wrap input:focus { border-color: var(--green-500); }
+    .search-input-wrap::before {
+      content: '🔍'; position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      font-size: 0.9rem;
+    }
+    .filter-select {
+      padding: 10px 14px; border: 1.5px solid #e2e8f0; border-radius: 30px;
+      font-family: var(--font-sans); font-size: 0.9rem; outline: none;
+      background: white; cursor: pointer;
+    }
+
+    .plants-page { padding: 3rem 0; }
+    .results-count { font-size: 0.9rem; color: var(--text-light); margin-bottom: 1.5rem; }
+
+    .pagination { display: flex; gap: 0.5rem; justify-content: center; margin-top: 3rem; flex-wrap: wrap; }
+    .page-btn {
+      padding: 8px 16px; border-radius: 8px; border: 1.5px solid #e2e8f0;
+      background: white; font-family: var(--font-sans); cursor: pointer; transition: all 0.2s;
+    }
+    .page-btn:hover, .page-btn.active {
+      background: var(--green-600); color: white; border-color: var(--green-600);
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="../index.html" class="nav-logo">🌿 PlantPedia</a>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index.html" class="nav-link">Home</a></li>
+    <li><a href="plants.html" class="nav-link active">Plants</a></li>
+    <li><a href="about.html" class="nav-link">About</a></li>
+    <li><a href="submit.html" class="nav-link">Submit Plant</a></li>
+    <li id="nav-admin" style="display:none"><a href="admin.html" class="nav-link">Admin</a></li>
+  </ul>
+  <div class="nav-auth" id="nav-auth"></div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="section-label" style="color:#81c784">Browse</div>
+    <h1>Plant Encyclopedia</h1>
+    <p>Discover detailed information on every plant in our collection</p>
+  </div>
+</div>
+
+<section class="plants-page">
+  <div class="container">
+    <div class="filters-bar">
+      <div class="search-input-wrap">
+        <input type="text" id="search-input" placeholder="Search plants..." oninput="debounceSearch()">
+      </div>
+      <select class="filter-select" id="category-select" onchange="loadPlants()">
+        <option value="">All Categories</option>
+        <option value="Indoor">🏠 Indoor</option>
+        <option value="Outdoor">🌳 Outdoor</option>
+        <option value="Medicinal">💊 Medicinal</option>
+        <option value="Flowering">🌸 Flowering</option>
+        <option value="Succulent">🌵 Succulent</option>
+        <option value="Vegetable">🥦 Vegetable</option>
+        <option value="Herb">🌿 Herb</option>
+        <option value="Tree">🌲 Tree</option>
+      </select>
+    </div>
+
+    <div id="results-count" class="results-count"></div>
+    <div id="plants-grid" class="plants-grid"><div class="loading-center"><div class="spinner"></div></div></div>
+    <div id="pagination" class="pagination"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="nav-logo">🌿 PlantPedia</div></div>
+    <div class="footer-col"><h4>Navigate</h4><a href="../index.html">Home</a><a href="about.html">About</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 PlantPedia</p></div>
+</footer>
+
+<script src="../js/api.js"></script>
+<script>
+  let currentPage = 1;
+  let searchTimer;
+
+  function debounceSearch() {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { currentPage = 1; loadPlants(); }, 400);
+  }
+
+  async function loadPlants() {
+    const search = document.getElementById('search-input').value;
+    const category = document.getElementById('category-select').value;
+    const grid = document.getElementById('plants-grid');
+    grid.innerHTML = '<div class="loading-center"><div class="spinner"></div></div>';
+
+    try {
+      const params = { page: currentPage, limit: 12 };
+      if (search) params.search = search;
+      if (category) params.category = category;
+
+      const data = await getAllPlants(params);
+      document.getElementById('results-count').textContent = `Showing ${data.plants.length} of ${data.total} plants`;
+
+      if (data.plants.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="emoji">🌱</div><p>No plants found. Try a different search.</p></div>`;
+      } else {
+        grid.innerHTML = data.plants.map(p => plantCardHTML(p)).join('');
+      }
+      renderPagination(data.pages);
+    } catch (e) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><p>❌ Error loading plants. Backend may be offline.</p></div>`;
+    }
+  }
+
+  function renderPagination(totalPages) {
+    const el = document.getElementById('pagination');
+    if (totalPages <= 1) { el.innerHTML = ''; return; }
+    let html = '';
+    for (let i = 1; i <= totalPages; i++) {
+      html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+    }
+    el.innerHTML = html;
+  }
+
+  function goToPage(p) { currentPage = p; loadPlants(); window.scrollTo(0, 0); }
+
+  // Handle URL params (from homepage category click)
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('category')) {
+    document.getElementById('category-select').value = params.get('category');
+  }
+
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('nav-links').classList.toggle('open');
+  });
+
+  loadPlants();
+</script>
+</body>
+</html>
