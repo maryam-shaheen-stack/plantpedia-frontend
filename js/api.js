@@ -1,6 +1,6 @@
 // ─── API Configuration ────────────────────────────────────────────────────────
 // IMPORTANT: Change this to your Render backend URL after deployment
-const API_BASE = 'https://plantpedia-backend-production.up.railway.app/api';
+const API_BASE = 'https://plantpedia-backend.vercel.app/';
 // For local development use: const API_BASE = 'http://localhost:5000/api';
 
 // ─── Auth Helpers ─────────────────────────────────────────────────────────────
