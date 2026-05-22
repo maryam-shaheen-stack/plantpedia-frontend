@@ -17,10 +17,30 @@
       display: grid; grid-template-columns: 1fr 340px; gap: 3rem;
       max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem;
     }
-    .submit-form-card { background: white; border-radius: var(--radius-lg); padding: 2.5rem; box-shadow: var(--shadow-md); }
+    .submit-form-card {
+      background: white; border-radius: var(--radius-lg);
+      padding: 2.5rem; box-shadow: var(--shadow-md);
+    }
     .submit-form-card h2 { margin-bottom: 1.5rem; font-size: 1.4rem; }
 
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+    .section-divider {
+      border: none; border-top: 2px dashed #e2e8f0;
+      margin: 1.5rem 0;
+    }
+    .section-heading {
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--green-600);
+      margin-bottom: 1rem; margin-top: 0.5rem;
+    }
+
+    .urdu-note {
+      background: #fff8e1; border: 1px solid #ffe082;
+      border-radius: 8px; padding: 10px 14px;
+      font-size: 0.85rem; color: #795548; margin-bottom: 1rem;
+    }
 
     .upload-area {
       border: 2px dashed #c8e6c9; border-radius: var(--radius-md);
@@ -38,7 +58,8 @@
 
     .info-sidebar > * + * { margin-top: 1.2rem; }
     .sidebar-card {
-      background: white; border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-sm);
+      background: white; border-radius: var(--radius-md);
+      padding: 1.5rem; box-shadow: var(--shadow-sm);
     }
     .sidebar-card h3 { color: var(--green-700); margin-bottom: 0.75rem; font-size: 1rem; }
     .sidebar-card ul { list-style: none; }
@@ -47,10 +68,9 @@
       border-bottom: 1px solid #f0f0f0; display: flex; gap: 8px;
     }
     .sidebar-card ul li:last-child { border-bottom: none; }
-    .flow-steps { counter-reset: step; }
     .flow-step {
-      display: flex; gap: 1rem; align-items: flex-start; padding: 8px 0;
-      border-bottom: 1px solid #f0f0f0;
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 8px 0; border-bottom: 1px solid #f0f0f0;
     }
     .flow-step:last-child { border-bottom: none; }
     .step-num {
@@ -60,12 +80,22 @@
     }
     .flow-step p { font-size: 0.87rem; color: var(--text-mid); }
 
+    /* Urdu input RTL */
+    .urdu-input {
+      direction: rtl;
+      font-size: 1rem;
+      font-family: 'Noto Nastaliq Urdu', serif;
+    }
+
     @media (max-width: 900px) {
       .submit-layout { grid-template-columns: 1fr; }
       .info-sidebar { order: -1; }
       .form-row { grid-template-columns: 1fr; }
+      .form-row-3 { grid-template-columns: 1fr; }
     }
   </style>
+  <!-- Urdu font -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
 </head>
 <body>
 <nav class="navbar">
@@ -90,17 +120,25 @@
 </div>
 
 <div class="submit-layout">
-  <!-- Form -->
   <div class="submit-form-card">
     <h2>🌿 Plant Information</h2>
 
     <div id="msg-box" style="display:none; padding:12px 16px; border-radius:10px; margin-bottom:1rem; font-size:0.9rem;"></div>
 
+    <!-- ── Basic Info ── -->
+    <p class="section-heading">📋 Basic Information</p>
     <div class="form-row">
       <div class="form-group">
-        <label>Plant Name *</label>
+        <label>Plant Name (English) *</label>
         <input type="text" id="name" placeholder="e.g. Aloe Vera" required>
       </div>
+      <div class="form-group">
+        <label>پودے کا نام (اردو)</label>
+        <input type="text" id="urduName" placeholder="مثلاً ایلو ویرا" class="urdu-input">
+      </div>
+    </div>
+
+    <div class="form-row">
       <div class="form-group">
         <label>Category *</label>
         <select id="category">
@@ -115,17 +153,47 @@
           <option value="Tree">🌲 Tree</option>
         </select>
       </div>
+      <div class="form-group">
+        <label>Plant Lifespan *</label>
+        <select id="plantLifespan">
+          <option value="">Select lifespan</option>
+          <option value="Annual">🌱 Annual (1 year)</option>
+          <option value="Biennial">🌿 Biennial (2 years)</option>
+          <option value="Perennial">🌳 Perennial (many years)</option>
+        </select>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- ── Description ── -->
+    <p class="section-heading">📝 Description & Benefits</p>
+
+    <div class="form-group">
+      <label>Description (English) *</label>
+      <textarea id="description" rows="3" placeholder="Describe this plant — its appearance, origin, characteristics..."></textarea>
     </div>
 
     <div class="form-group">
-      <label>Description *</label>
-      <textarea id="description" rows="4" placeholder="Describe this plant — its appearance, origin, characteristics..."></textarea>
+      <label>تفصیل (اردو)</label>
+      <div class="urdu-note">💡 اردو میں تفصیل لکھیں تاکہ اردو بولنے والے صارفین آسانی سے سمجھ سکیں</div>
+      <textarea id="urduDescription" rows="3" placeholder="پودے کی تفصیل اردو میں لکھیں..." class="urdu-input"></textarea>
     </div>
 
     <div class="form-group">
-      <label>Benefits & Uses *</label>
-      <textarea id="benefits" rows="4" placeholder="What are the health, culinary, or environmental benefits of this plant?"></textarea>
+      <label>Benefits & Uses (English) *</label>
+      <textarea id="benefits" rows="3" placeholder="What are the health, culinary, or environmental benefits?"></textarea>
     </div>
+
+    <div class="form-group">
+      <label>فوائد (اردو)</label>
+      <textarea id="urduBenefits" rows="3" placeholder="پودے کے فوائد اردو میں لکھیں..." class="urdu-input"></textarea>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- ── Care Info ── -->
+    <p class="section-heading">🌱 Care & Growing Conditions</p>
 
     <div class="form-row">
       <div class="form-group">
@@ -144,17 +212,50 @@
       </div>
     </div>
 
-    <div class="form-group">
-      <label>Growth Method *</label>
-      <textarea id="growth" rows="3" placeholder="How does this plant grow? Seeds, cuttings, transplanting? How long does it take?"></textarea>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Soil Type *</label>
+        <select id="soilType">
+          <option value="">Select soil type</option>
+          <option value="Sandy">🏜️ Sandy</option>
+          <option value="Clay">🧱 Clay</option>
+          <option value="Loamy">🌱 Loamy</option>
+          <option value="Any">✅ Any</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Growing Season *</label>
+        <select id="growingSeason">
+          <option value="">Select season</option>
+          <option value="Spring (March–May)">🌸 Spring (March–May)</option>
+          <option value="Summer (June–August)">☀️ Summer (June–August)</option>
+          <option value="Autumn (September–November)">🍂 Autumn (September–November)</option>
+          <option value="Winter (December–February)">❄️ Winter (December–February)</option>
+          <option value="Year Round">🌿 Year Round</option>
+        </select>
+      </div>
     </div>
 
+    <div class="form-row">
+      <div class="form-group">
+        <label>Temperature Range</label>
+        <input type="text" id="temperatureRange" placeholder="e.g. 15°C – 35°C">
+      </div>
+      <div class="form-group">
+        <label>Growth Method *</label>
+        <input type="text" id="growth" placeholder="e.g. Seeds, Cuttings, Division">
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- ── Image ── -->
+    <p class="section-heading">📷 Plant Image</p>
     <div class="form-group">
-      <label>Plant Image (optional, max 5MB)</label>
       <div class="upload-area" onclick="document.getElementById('image-input').click()">
         <div class="icon">📷</div>
         <p>Click to upload a photo of this plant</p>
-        <p style="font-size:0.8rem; color:var(--text-light)">JPG, PNG, WEBP supported</p>
+        <p style="font-size:0.8rem; color:var(--text-light)">JPG, PNG, WEBP — max 5MB (optional)</p>
         <input type="file" id="image-input" accept="image/*" onchange="previewImage(event)">
       </div>
       <div class="upload-preview" id="preview-box" style="display:none">
@@ -169,27 +270,31 @@
   <div class="info-sidebar">
     <div class="sidebar-card">
       <h3>⏳ Review Process</h3>
-      <div class="flow-steps">
-        <div class="flow-step"><div class="step-num">1</div><p>You fill in the plant details and submit the form</p></div>
-        <div class="flow-step"><div class="step-num">2</div><p>Your plant goes to the admin's pending review queue</p></div>
-        <div class="flow-step"><div class="step-num">3</div><p>Admin reviews the information for accuracy</p></div>
-        <div class="flow-step"><div class="step-num">4</div><p>Approved plants become publicly visible on PlantPedia</p></div>
+      <div>
+        <div class="flow-step"><div class="step-num">1</div><p>Fill in the plant details and submit</p></div>
+        <div class="flow-step"><div class="step-num">2</div><p>Plant goes to admin's pending review queue</p></div>
+        <div class="flow-step"><div class="step-num">3</div><p>Admin reviews for accuracy</p></div>
+        <div class="flow-step"><div class="step-num">4</div><p>Approved plants become publicly visible</p></div>
       </div>
     </div>
     <div class="sidebar-card">
       <h3>✅ Good Submission Tips</h3>
       <ul>
-        <li>🔍 <span>Be specific and accurate in descriptions</span></li>
-        <li>📚 <span>Mention scientific name if known</span></li>
-        <li>💧 <span>Give clear watering frequencies</span></li>
-        <li>🌿 <span>List all known uses and benefits</span></li>
+        <li>🔍 <span>Be specific and accurate</span></li>
+        <li>📚 <span>Add Urdu name if known</span></li>
+        <li>💧 <span>Give clear watering frequency</span></li>
+        <li>🌡️ <span>Add temperature range if known</span></li>
         <li>📷 <span>Upload a clear, well-lit photo</span></li>
         <li>✋ <span>Avoid duplicate submissions</span></li>
       </ul>
     </div>
-    <div class="sidebar-card" style="background: var(--green-50); border: 1px solid rgba(76,175,80,0.2);">
+    <div class="sidebar-card" style="background:var(--green-50); border:1px solid rgba(76,175,80,0.2);">
       <h3>🔒 Login Required</h3>
-      <p style="font-size:0.88rem; color:var(--text-mid);">You must be logged in to submit plants. <a href="login.html" style="color:var(--green-600);font-weight:500;">Sign in here</a> or <a href="register.html" style="color:var(--green-600);font-weight:500;">create a free account</a>.</p>
+      <p style="font-size:0.88rem; color:var(--text-mid);">
+        You must be logged in to submit plants.
+        <a href="login.html" style="color:var(--green-600);font-weight:500;">Sign in here</a> or
+        <a href="register.html" style="color:var(--green-600);font-weight:500;">create a free account</a>.
+      </p>
     </div>
   </div>
 </div>
@@ -222,55 +327,79 @@
     el.style.background = type === 'success' ? '#e8f5e9' : '#fee2e2';
     el.style.color = type === 'success' ? '#1b5e20' : '#991b1b';
     el.style.border = `1px solid ${type === 'success' ? '#c8e6c9' : '#fecaca'}`;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   async function handleSubmit() {
     if (!requireAuth()) return;
 
     const name = document.getElementById('name').value.trim();
+    const urduName = document.getElementById('urduName').value.trim();
     const category = document.getElementById('category').value;
+    const plantLifespan = document.getElementById('plantLifespan').value;
     const description = document.getElementById('description').value.trim();
+    const urduDescription = document.getElementById('urduDescription').value.trim();
     const benefits = document.getElementById('benefits').value.trim();
+    const urduBenefits = document.getElementById('urduBenefits').value.trim();
     const wateringGuide = document.getElementById('watering').value.trim();
     const sunlightRequirement = document.getElementById('sunlight').value;
+    const soilType = document.getElementById('soilType').value;
+    const growingSeason = document.getElementById('growingSeason').value;
+    const temperatureRange = document.getElementById('temperatureRange').value.trim();
     const growthMethod = document.getElementById('growth').value.trim();
     const imageFile = document.getElementById('image-input').files[0];
 
-    if (!name || !category || !description || !benefits || !wateringGuide || !sunlightRequirement || !growthMethod) {
-      showMsg('Please fill in all required fields.', 'error'); return;
+    // Validation
+    if (!name || !category || !plantLifespan || !description || !benefits ||
+        !wateringGuide || !sunlightRequirement || !soilType || !growingSeason || !growthMethod) {
+      showMsg('Please fill in all required fields marked with *', 'error');
+      return;
     }
 
     const btn = document.getElementById('submit-btn');
-    btn.disabled = true; btn.textContent = 'Submitting...';
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
 
     const formData = new FormData();
     formData.append('name', name);
+    formData.append('urduName', urduName);
     formData.append('category', category);
+    formData.append('plantLifespan', plantLifespan);
     formData.append('description', description);
+    formData.append('urduDescription', urduDescription);
     formData.append('benefits', benefits);
+    formData.append('urduBenefits', urduBenefits);
     formData.append('wateringGuide', wateringGuide);
     formData.append('sunlightRequirement', sunlightRequirement);
+    formData.append('soilType', soilType);
+    formData.append('growingSeason', growingSeason);
+    formData.append('temperatureRange', temperatureRange);
     formData.append('growthMethod', growthMethod);
     if (imageFile) formData.append('image', imageFile);
 
     try {
       const data = await submitPlant(formData);
       if (data.success) {
-        showMsg('🎉 Plant submitted successfully! It\'s now pending admin review.', 'success');
-        // Reset form
-        ['name','description','benefits','watering','growth'].forEach(id => document.getElementById(id).value = '');
-        document.getElementById('category').value = '';
-        document.getElementById('sunlight').value = '';
+        showMsg('🎉 Plant submitted successfully! Pending admin review.', 'success');
+        // Reset all fields
+        ['name','urduName','description','urduDescription','benefits',
+         'urduBenefits','watering','temperatureRange','growth'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
+        ['category','sunlight','soilType','growingSeason','plantLifespan'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
         document.getElementById('preview-box').style.display = 'none';
         document.getElementById('image-input').value = '';
       } else {
         showMsg(data.message || 'Submission failed.', 'error');
       }
     } catch (e) {
-      showMsg(e.message || 'Error submitting plant. Please try again.', 'error');
+      showMsg(e.message || 'Error submitting. Please try again.', 'error');
     }
 
-    btn.disabled = false; btn.textContent = 'Submit for Review 🌱';
+    btn.disabled = false;
+    btn.textContent = 'Submit for Review 🌱';
   }
 
   document.getElementById('hamburger').addEventListener('click', () => {
